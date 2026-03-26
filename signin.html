@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Streamly - Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="signup.css"> 
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="streamly.html" class="logo">Streamly</a>
+    <div class="nav-signin">Already a member? <a href="#">Sign In</a></div>
+  </nav>
+
+  <!-- BG -->
+  <div class="page-bg"></div>
+
+  <!-- PAGE -->
+  <div class="page">
+    <div class="signup-card">
+
+      <!-- FORM VIEW -->
+      <div id="form-view">
+        <h1>Create Account</h1>
+        <p class="subtitle">Join Streamly and start watching in minutes.</p>
+
+        <!-- Name row -->
+        <div style="display:flex; gap:12px;">
+          <div class="form-group" style="flex:1;">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Arjun" />
+            <div class="error-msg" id="fname-err">Please enter your first name.</div>
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Sharma" />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="arjun@example.com" />
+          <div class="error-msg" id="email-err">Please enter a valid email.</div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Min. 8 characters" oninput="checkStrength(this.value)" />
+          <div class="strength-bar">
+            <span id="s1"></span>
+            <span id="s2"></span>
+            <span id="s3"></span>
+            <span id="s4"></span>
+          </div>
+          <div class="strength-label" id="strength-label">Enter a password</div>
+          <div class="error-msg" id="pass-err">Password must be at least 8 characters.</div>
+        </div>
+
+        <!-- Plan -->
+        <span class="plan-label">Choose a Plan</span>
+        <div class="plans">
+          <div class="plan" onclick="selectPlan(this)">
+            <div class="plan-name">Basic</div>
+            <div class="plan-price">₹149/mo</div>
+          </div>
+          <div class="plan selected" onclick="selectPlan(this)">
+            <div class="plan-name">Standard</div>
+            <div class="plan-price">₹499/mo</div>
+          </div>
+          <div class="plan" onclick="selectPlan(this)">
+            <div class="plan-name">Premium</div>
+            <div class="plan-price">₹649/mo</div>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" />
+          <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of Streamly.</span>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn-submit" onclick="handleSignup()">Create My Account</button>
+
+        <!-- Divider -->
+        <div class="divider">or</div>
+
+        <!-- Google -->
+        <button class="btn-google">
+          <span class="google-icon">G</span>
+          Continue with Google
+        </button>
+
+        <!-- Sign in link -->
+        <div class="signin-link">
+          Already have an account? <a href="#">Sign in</a>
+        </div>
+      </div>
+
+      <!-- SUCCESS VIEW -->
+      <div class="success-screen" id="success-view">
+        <div class="success-icon">✓</div>
+        <h2>Welcome to Streamly!</h2>
+        <p>Your account has been created.<br/>Start watching thousands of movies and shows.</p>
+        <a href="streamly.html" class="btn-go">Start Watching →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Plan selection
+    function selectPlan(el) {
+      document.querySelectorAll('.plan').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    // Password strength
+    function checkStrength(val) {
+      const bars = [
+        document.getElementById('s1'),
+        document.getElementById('s2'),
+        document.getElementById('s3'),
+        document.getElementById('s4')
+      ];
+      const label = document.getElementById('strength-label');
+
+      // reset
+      bars.forEach(b => b.style.background = 'rgba(255,255,255,0.1)');
+
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      const colors = ['#e50914', '#ff9800', '#f5c518', '#4caf50'];
+      const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+
+      for (let i = 0; i < score; i++) {
+        bars[i].style.background = colors[score - 1];
+      }
+
+      label.textContent = val.length === 0 ? 'Enter a password' : labels[score - 1] + ' password';
+      label.style.color = val.length === 0 ? '#888' : colors[score - 1];
+    }
+
+    // Form validation + submit
+    function handleSignup() {
+      let valid = true;
+
+      const fname = document.getElementById('fname');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const terms = document.getElementById('terms');
+
+      // hide all errors
+      document.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none');
+
+      if (fname.value.trim() === '') {
+        document.getElementById('fname-err').style.display = 'block';
+        valid = false;
+      }
+
+      if (!email.value.includes('@') || !email.value.includes('.')) {
+        document.getElementById('email-err').style.display = 'block';
+        valid = false;
+      }
+
+      if (password.value.length < 8) {
+        document.getElementById('pass-err').style.display = 'block';
+        valid = false;
+      }
+
+      if (!terms.checked) {
+        alert('Please agree to the Terms of Service to continue.');
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById('form-view').style.display = 'none';
+        document.getElementById('success-view').style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+ /* resetting default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #141414;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: black;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            color: red;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .navbar ul li a:hover {
+            color: red;
+        }
+
+        .navbar .sign-in-btn {
+            background-color: red;
+            color: white;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background-color: #1a1a1a;
+            background-image: url('https://images.unsplash.com/photo-1635805737707-575885ab0820?w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 40px;
+        }
+
+        .hero-box {
+            background-color: rgba(0, 0, 0, 0.6);
+            display: inline-block;
+            padding: 30px;
+            max-width: 450px;
+            border-radius: 6px;
+        }
+
+        .hero-box h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .hero-box p {
+            font-size: 15px;
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .hero-box .play-btn {
+            background-color: white;
+            color: black;
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .hero-box .mylist-btn {
+            background-color: gray;
+            color: white;
+            padding: 10px 24px;
+            font-size: 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .hero-box .play-btn:hover {
+            background-color: #dddddd;
+        }
+
+        /* --- MOVIE SECTIONS --- */
+        .section {
+            padding: 30px 30px;
+        }
+
+        .section h2 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .movies-row {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+        }
+
+        /* hide scrollbar but still scrollable */
+        .movies-row::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .movies-row::-webkit-scrollbar-thumb {
+            background-color: #555;
+        }
+
+        /* --- MOVIE CARD --- */
+        .card {
+            background-color: #222222;
+            border-radius: 5px;
+            min-width: 160px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 160px;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card .card-info {
+            padding: 8px 10px;
+        }
+
+        .card .card-info p {
+            font-size: 13px;
+            color: #cccccc;
+        }
+
+        .card .card-info span {
+            font-size: 11px;
+            color: #888888;
+        }
+
+        .card:hover {
+            border: 2px solid red;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: black;
+            padding: 30px;
+            text-align: center;
+            color: #888888;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: #888888;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .footer .footer-logo {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            margin-bottom: 16px;
+        }
